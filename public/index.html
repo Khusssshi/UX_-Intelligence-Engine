@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UX to Code</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="header-row">
+        <div>
+          <h1>UX to Form Generator</h1>
+          <p class="subtitle">Paste UX JSON and generate validated HTML form code.</p>
+        </div>
+        <button id="themeToggleBtn" class="ghost" onclick="toggleTheme()">Dark Mode</button>
+      </div>
+    </header>
+
+    <section class="panel">
+      <label for="input">UX JSON</label>
+      <textarea id="input" rows="12" placeholder='{"fields":[...]}'></textarea>
+      <label for="screenshotInput">UX Screenshot</label>
+      <input id="screenshotInput" type="file" accept="image/png,image/jpeg,image/jpg,image/webp" />
+
+      <div class="actions">
+        <button id="screenshotBtn" class="secondary" onclick="generateFromScreenshot()">Generate from Screenshot</button>
+        <button id="generateBtn" onclick="generate()">Generate</button>
+        <button class="secondary" onclick="copyCode()">Copy Code</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h3>Result</h3>
+      <pre id="output"></pre>
+    </section>
+
+    <section class="panel">
+      <h3>UX Analysis</h3>
+      <ul id="analysisList" class="analysis-list">
+        <li class="analysis-item info">Paste or generate UX JSON to view analysis.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h3>Suggestions</h3>
+      <ul id="suggestionsList" class="suggestions-list">
+        <li class="suggestion-item info">Suggestions will appear here based on UX issues.</li>
+      </ul>
+      <div class="actions">
+        <button id="applySuggestionsBtn" class="secondary" onclick="applySuggestions()">Apply Suggestions</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h3>Preview</h3>
+      <iframe id="preview"></iframe>
+    </section>
+  </main>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <script src="script.js"></script>
+</body>
+</html>
